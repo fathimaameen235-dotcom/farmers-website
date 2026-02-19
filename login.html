@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Login - FreshFormBazaar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ========================= */
+/* BODY */
+/* ========================= */
+
+html, body{
+  height:100%;
+  margin:0;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  background:#f5f5f5;
+}
+
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:linear-gradient(to right,#0b3b36,#405a14);
+  color:white;
+  position:relative;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+
+/* desktop nav */
+.nav-links{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+/* menu button */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+
+/* ========================= */
+/* MOBILE SIDEBAR */
+/* ========================= */
+
+@media(max-width:768px){
+
+.menu-toggle{
+  display:block;
+}
+
+/* SIDEBAR */
+.nav-links{
+
+  position:fixed;
+  top:0;
+  right:0;
+
+  height:100vh;
+  width:260px;
+
+  background:linear-gradient(to right,#0b3b36,#405a14);
+
+  display:flex;
+  flex-direction:column;
+
+  padding-top:80px;
+  padding-left:25px;   /* LEFT spacing */
+
+  align-items:flex-start; /* TEXT FULL LEFT */
+
+  transform:translateX(100%);
+  transition:transform 0.3s ease;
+
+  z-index:9999;
+}
+
+/* OPEN */
+.nav-links.active{
+  transform:translateX(0);
+}
+
+/* TEXT */
+.nav-links a{
+  width:100%;
+  text-align:left;
+  margin:18px 0;
+  font-size:18px;
+}
+
+/* ICON LEFT */
+.nav-links a img{
+  display:block;
+  margin-left:0;
+}
+
+}
+
+
+/* ========================= */
+/* LOGIN */
+/* ========================= */
+
+.login-container{
+  flex:1;
+  max-width:400px;
+  margin:100px auto;
+  background:#c5e7d7;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.login-container h2{
+  margin-bottom:20px;
+  font-size:28px;
+}
+
+.login-container input{
+  width:80%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.login-container button{
+  margin-top:20px;
+  padding:10px 25px;
+  background:#405a14;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.login-container button:hover{
+  background:#0b3b36;
+}
+
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+  margin-top:auto;
+  background:linear-gradient(to right,#0b3b36,#405a14);
+  color:#fff;
+  text-align:center;
+  padding:20px 0;
+}
+
+
+/* ========================= */
+/* MOBILE LOGIN RESPONSIVE */
+/* ========================= */
+
+@media(max-width:480px){
+
+.login-container{
+  max-width:95%;
+  margin:60px auto;
+  padding:20px;
+}
+
+.login-container input{
+  width:95%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="logo">FreshFormBazaar</div>
+
+<div class="menu-toggle" id="menu-toggle">☰</div>
+
+<div class="nav-links" id="nav-links">
+
+<a href="index.html">HOME</a>
+<a href="Products.html">PRODUCTS</a>
+<a href="About.html">ABOUT</a>
+<a href="contact.html">CONTACT</a>
+<a href="Login.html">LOGIN</a>
+
+<a href="#">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1eHr-2uv18VSJsb0Ky0-FCMcn7kppwnJ4ew&s"
+width="30">
+</a>
+
+<a href="profile.html">
+<img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png"
+width="30" style="border-radius:50%;">
+</a>
+
+</div>
+</div>
+
+
+<!-- LOGIN -->
+<div class="login-container">
+
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Enter your name">
+
+<input type="email" id="email" placeholder="Enter your email">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+
+<p>© 2025 FreshFormBazaar. All rights reserved.</p>
+
+<p>
+<a href="contact.html" style="color:#fff;">Contact</a> |
+<a href="about.html" style="color:#fff;">About</a> |
+<a href="gallery.html" style="color:#fff;">Gallery</a>
+</p>
+
+</footer>
+
+
+<script>
+
+/* MENU TOGGLE */
+document.getElementById("menu-toggle").onclick=function(){
+
+document.getElementById("nav-links").classList.toggle("active");
+
+}
+
+
+/* LOGIN */
+function login(){
+
+const username=document.getElementById('username').value;
+const email=document.getElementById('email').value;
+
+if(username && email){
+
+localStorage.setItem('profileName',username);
+localStorage.setItem('profileEmail',email);
+
+window.location.href='profile.html';
+
+}
+else{
+
+alert("Enter name and email");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

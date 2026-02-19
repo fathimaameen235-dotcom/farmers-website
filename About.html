@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us - FreshFormBazaar</title>
+    <style>
+        html, body{
+  height:100%;
+  margin:0;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.about{
+  flex:1;
+}
+
+footer{
+  margin-top:auto;
+}
+
+        body {
+            margin: 0;
+            font-family:calc();
+            background: #f5f5f5;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(to right, #0b3b36, #405a14);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar a {
+            margin: 0 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* menu button hidden desktop */
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+/* nav links desktop */
+.nav-links{
+    display:flex;
+    align-items:center;
+}
+
+/* ================= */
+/* MOBILE SIDEBAR */
+/* ================= */
+
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+
+        position:fixed;
+        top:0;
+        right:0;
+
+        height:100vh;
+        width:260px;
+
+        background:linear-gradient(to right,#0b3b36,#405a14);
+
+        display:flex;
+        flex-direction:column;
+
+        padding-top:80px;
+        padding-left:20px;
+        padding-right:20px;
+
+        transform:translateX(100%);
+        transition:transform 0.3s ease;
+
+        z-index:9999;
+    }
+
+    .nav-links.active{
+        transform:translateX(0);
+    }
+
+    /* text right */
+    .nav-links a{
+        width:100%;
+        text-align:left;
+        margin:18px 0;
+        font-size:18px;
+    }
+
+    /* images left */
+    .nav-links a img{
+        display:block;
+        margin-right:auto;
+        margin-left:0;
+    }
+
+}
+
+/* ABOUT responsive */
+@media(max-width:768px){
+
+    .about{
+        flex-direction:column;
+        padding:30px;
+        text-align:center;
+    }
+
+    .about img{
+        width:100%;
+        max-width:350px;
+    }
+
+    .about-text h1{
+        font-size:30px;
+    }
+
+    .about-text p{
+        font-size:16px;
+    }
+
+}
+
+
+        /* About Section */
+        .about {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            gap: 40px;
+        }
+
+        .about img {
+            width: 400px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-text {
+            max-width: 600px;
+        }
+
+        .about-text h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #2e7d32;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+  <div class="logo">FreshFormBazaar</div>
+
+  <!-- menu button -->
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+
+  <!-- nav links -->
+  <div class="nav-links" id="nav-links">
+
+    <a href="index.html">HOME</a>
+    <a href="Products.html">PRODUCTS</a>
+    <a href="About.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="Login.html">LOGIN</a>
+
+  
+
+    <a href="#" id="cart-icon" style="margin-left: 10px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1eHr-2uv18VSJsb0Ky0-FCMcn7kppwnJ4ew&s" style="width:30px; height:30px;">
+    </a>
+
+    <a href="profile.html" style="margin-left: 15px;">
+      <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png"
+      style="width:30px; height:30px; border-radius:50%;">
+    </a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about">
+        <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=800&q=80"
+            alt="Farmers">
+        <div class="about-text">
+            <h1>ABOUT</h1>
+            <h2>FreshFormBazaar</h2>
+            <p>
+                FreshFormBazaar is a trusted platform connecting farmers directly to customers.
+                Our goal is to deliver farm-fresh fruits, organic vegetables, and pure dairy products straight from the
+                field to your home.
+                We believe in supporting local farmers and providing healthy, chemical-free food for families.
+            </p>
+            <p>
+                🌱Why Choose Us?
+                - Fresh and organic produce
+                - Direct farmer-to-customer model
+                - Affordable pricing
+                - Trusted quality
+            </p>
+        </div>
+    </section>
+
+  <!-- Footer -->
+<footer style=" background: linear-gradient(to right, #0b3b36, #405a14); color:#fff; text-align:center; padding:20px 0; font-family:calc()">
+    <p style="margin:5px 0;">© 2025 FreshFormBazaar. All rights reserved.</p>
+    <p style="margin:5px 0;">
+      <a href="contact.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Contact</a> |
+      <a href="about.html" style="color:#fff; text-decoration:underline; margin:0 5px;">About</a> |
+      <a href="gallery.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Gallery</a>
+    </p>
+  </footer>
+  <script>
+document.getElementById("menu-toggle").onclick = function(){
+    document.getElementById("nav-links").classList.toggle("active");
+};
+</script>
+
+</body>
+
+</html>

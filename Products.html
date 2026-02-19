@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshFormBazaar - Home</title>
+<style>
+  html, body{
+  height:100%;
+  margin:0;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+/* main content grow */
+.container{
+  flex:1;
+}
+
+/* footer always bottom */
+footer{
+  margin-top:auto;
+}
+  body { margin:0; font-family:calc(); background:#f5f5f5; }
+  h2 { text-align:center; margin:20px 0; }
+  .container { width:90%; max-width:1200px; margin:auto; }
+
+   /* Navbar */
+   .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;;
+      background: linear-gradient(to right, #0b3b36, #405a14);
+      color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar a {
+      margin: 0 10px;
+      color: white;
+      text-decoration: none;
+    }
+
+    .navbar .logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* menu button hidden desktop */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* nav links desktop */
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* ================= */
+/* MOBILE SIDEBAR */
+/* ================= */
+
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .nav-links{
+
+    position:fixed;
+    top:0;
+    right:0;
+
+    height:100vh;
+    width:260px;
+
+    background:linear-gradient(to right,#0b3b36,#405a14);
+
+    display:flex;
+    flex-direction:column;
+
+    padding-top:80px;
+    padding-left:20px;
+    padding-right:20px;
+
+    transform:translateX(100%);
+    transition:transform 0.3s ease;
+
+    z-index:9999;
+  }
+
+  .nav-links.active{
+    transform:translateX(0);
+  }
+
+  /* text right */
+  .nav-links a{
+    width:100%;
+    text-align:left;
+    margin:18px 0;
+    font-size:18px;
+  }
+
+  /* images left */
+  .nav-links a img{
+    display:block;
+    margin-right:auto;
+    margin-left:0;
+  }
+
+}
+
+
+  .filter-options { text-align:center; margin-bottom:20px; }
+  .filter-btn { margin:5px; padding:10px 15px; border:none; cursor:pointer; background:#ddd; border-radius:4px; }
+  .filter-btn.active { background:#379337; color:white; }
+  .product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+  .product-card { background:white; border-radius:8px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.2); position:relative; }
+  .product-image { position:relative; height:200px; overflow:hidden; }
+  .product-image img { width:100%; height:100%; object-fit:cover; }
+  .organic-badge { position:absolute; top:10px; right:10px; background:#379337; color:white; padding:5px 10px; border-radius:4px; font-size:0.8rem; font-weight:600; }
+  .product-info { padding:15px; }
+  .product-info h3 { margin:0 0 10px 0; font-size:1.1rem; }
+  .product-price { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .original-price { text-decoration:line-through; color:#999; }
+  .price { font-weight:700; }
+  .add-to-cart { padding:10px 15px; border:none; border-radius:4px; background:#379337; color:white; cursor:pointer; width:100%; }
+  .notification { position:fixed; top:20px; right:20px; background:#379337; color:white; padding:10px 20px; border-radius:4px; z-index:3000; display:flex; align-items:center; justify-content:space-between; min-width:200px; }
+  .notification-close { background:none; border:none; color:white; font-size:16px; cursor:pointer; margin-left:10px; }
+  .no-products { text-align:center; padding:20px; color:#666; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+
+  <div class="logo">FreshFormBazaar</div>
+
+  <!-- menu button -->
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+
+  <!-- nav links -->
+  <div class="nav-links" id="nav-links">
+
+    <a href="index.html">HOME</a>
+    <a href="Products.html">PRODUCTS</a>
+    <a href="About.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="Login.html">LOGIN</a>
+
+  
+
+    <a href="#" id="cart-icon" style="margin-left: 10px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1eHr-2uv18VSJsb0Ky0-FCMcn7kppwnJ4ew&s" style="width:30px; height:30px;">
+    </a>
+
+    <a href="profile.html" style="margin-left: 15px;">
+      <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png"
+      style="width:30px; height:30px; border-radius:50%;">
+    </a>
+
+    </div>
+  </div>
+
+
+<section id="products" class="products">
+  <div class="container">
+    <h2>OUR PRODUCTS</h2>
+    <div class="filter-options">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="vegetables">Vegetables</button>
+      <button class="filter-btn" data-filter="fruits">Fruits</button>
+      <button class="filter-btn" data-filter="grains">Grains</button>
+      <button class="filter-btn" data-filter="organic">Organic</button>
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</section>
+
+<br>
+<br>
+<!-- Footer -->
+<footer style=" background: linear-gradient(to right, #0b3b36, #405a14); color:#fff; text-align:center; padding:20px 0; font-family:calc()">
+    <p style="margin:5px 0;">© 2025 FreshFormBazaar. All rights reserved.</p>
+    <p style="margin:5px 0;">
+      <a href="contact.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Contact</a> |
+      <a href="about.html" style="color:#fff; text-decoration:underline; margin:0 5px;">About</a> |
+      <a href="gallery.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Gallery</a>
+    </p>
+  </footer>
+
+<script>
+
+  
+document.getElementById("menu-toggle").onclick = function(){
+  document.getElementById("nav-links").classList.toggle("active");
+};
+
+
+// === Products Data ===
+const products = [
+  {id:1,name:"Organic Tomatoes",category:"vegetables",price:3.99,originalPrice:4.99,organic:true,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTlbkbs_wx0XxHMLhZihU7sXE0JK8C2LmkpA&s"},
+  {id:2,name:"Cherry Tomatoes",category:"vegetables",price:5.49,originalPrice:6.99,organic:true,image:"https://prabhaorganics.com/cdn/shop/files/61qeK4VKmRL.jpg?v=1730700412"},
+  {id:3,name:"Organic Apples",category:"fruits",price:4.49,originalPrice:5.99,organic:true,image:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThoLv45FRdkkZ9svUYosZ3BZzSrwewTcKNJQ&s"},
+  {id:4,name:"Organic Brown Rice",category:"grains",price:6.99,originalPrice:8.49,organic:true,image:"rice.jpeg"}
+];
+
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let currentFilter = 'all';
+const productGrid = document.getElementById('product-grid');
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+document.addEventListener('DOMContentLoaded', () => { displayProducts(products); setupEventListeners(); });
+
+function setupEventListeners() {
+  filterButtons.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      filterButtons.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      displayProducts(products);
+    });
+  });
+}
+
+function displayProducts(list) {
+  let filtered = list;
+  if(currentFilter==='organic') filtered = list.filter(p=>p.organic);
+  else if(currentFilter!=='all') filtered = list.filter(p=>p.category===currentFilter);
+  productGrid.innerHTML='';
+  if(filtered.length===0){productGrid.innerHTML='<div class="no-products">No products found.</div>'; return;}
+  filtered.forEach(p=>{
+    const card=document.createElement('div');
+    card.className='product-card';
+    card.innerHTML=`
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}">
+        ${p.organic?'<span class="organic-badge">Organic</span>':''}
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <div class="product-price">
+          ${p.originalPrice?'<span class="original-price">$'+p.originalPrice.toFixed(2)+'</span>':''}
+          <span class="price">$${p.price.toFixed(2)}</span>
+        </div>
+        <button class="add-to-cart" data-id="${p.id}">Add to Cart</button>
+      </div>`;
+    productGrid.appendChild(card);
+  });
+  document.querySelectorAll('.add-to-cart').forEach(btn=>{
+    btn.addEventListener('click',()=>{ addToCart(parseInt(btn.getAttribute('data-id'))); });
+  });
+}
+
+function addToCart(id){
+  const prod = products.find(p=>p.id===id);
+  const item = cart.find(i=>i.id===id);
+  if(item) item.quantity++;
+  else cart.push({id:prod.id,name:prod.name,price:prod.price,quantity:1});
+  localStorage.setItem('cart',JSON.stringify(cart));
+  alert(`${prod.name} added to cart!`);
+  window.location.href='cart.html';
+}
+
+</script>
+</body>
+</html>

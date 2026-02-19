@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile - FreshFormBazaar</title>
+  <style>
+
+    html, body{
+  height:100%;
+  margin:0;
+}
+
+body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  font-family:calc();
+  background:#f5f5f5;
+}
+
+/* profile content grow */
+.profile-container{
+  flex:1;
+}
+
+    body {
+  margin: 0;
+  font-family:calc();
+  background: #f5f5f5;
+}
+
+/* NAVBAR */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:linear-gradient(to right,#0b3b36,#405a14);
+  color:white;
+  position:relative;
+  z-index:1000;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+
+/* nav links desktop */
+.nav-links{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+/* menu button */
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+
+/* ========================= */
+/* MOBILE / TABLET SIDEBAR */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .nav-links{
+    position:fixed;
+    top:0;
+    right:0;
+
+    height:100vh;
+    width:260px;
+
+    background:linear-gradient(to right,#0b3b36,#405a14);
+
+    display:flex;
+    flex-direction:column;
+
+    padding-top:80px;
+    padding-left:20px;
+    padding-right:20px;
+
+    transform:translateX(100%);
+    transition:transform 0.3s ease;
+
+    z-index:9999;
+  }
+
+  .nav-links.active{
+    transform:translateX(0);
+  }
+
+  /* TEXT → RIGHT SIDE */
+  .nav-links a{
+    width:100%;
+    text-align:left;
+    margin:18px 0;
+    font-size:18px;
+  }
+
+  /* IMAGES → LEFT SIDE */
+  .nav-links a img{
+    display:block;
+    margin-right:auto;
+    margin-left:0;
+  }
+
+}
+
+
+
+
+
+/* Tablet */
+@media (max-width:992px){
+
+.hero h1{
+font-size:40px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+.hero h1{
+font-size:26px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+}
+
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgb(224,236,225);
+  overflow: hidden;
+}
+
+.hero-bg {
+  background-image:url('https://img.freepik.com/premium-photo/group-people-working-field-with-crops-that-have-been-planted_1256621-4355.jpg');
+  background-size:cover;
+  background-position:center;
+  filter:blur(2px);
+  position:absolute;
+  width:100%;
+  height:100%;
+}
+
+.overlay{
+  position:relative;
+  padding:60px;
+  text-align:center;
+}
+
+.hero h1{
+  font-size:60px;
+}
+
+.hero p{
+  font-size:24px;
+}
+
+
+    .profile-container { max-width:600px; margin:50px auto; background:#e0f7fa; padding:30px; border-radius:15px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+    .profile-container img { width:120px; height:120px; border-radius:50%; object-fit:cover; margin-bottom:20px; }
+    .profile-container h2 { margin:10px 0; font-size:28px; }
+    .profile-container p { font-size:18px; color:#333; line-height:1.5; }
+    .profile-container button { margin-top:20px; padding:10px 25px; font-size:16px; background:#405a14; color:white; border:none; border-radius:8px; cursor:pointer; transition:0.3s; }
+    .profile-container button:hover { background:#0b3b36; }
+
+    footer { 
+  background:#222; 
+  color:hsl(0, 0%, 100%); 
+  text-align:center; 
+  padding:20px; 
+  margin-top:auto;
+}
+
+footer{
+  margin-top:auto;
+}
+
+    body{
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+}
+
+.profile-container{
+  flex:1;
+}
+
+footer{
+  margin-top:auto;
+}
+
+
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+
+  <div class="logo">FreshFormBazaar</div>
+
+  <!-- menu button -->
+  <div class="menu-toggle" id="menu-toggle">☰</div>
+
+  <!-- nav links -->
+  <div class="nav-links" id="nav-links">
+
+    <a href="index.html">HOME</a>
+    <a href="Products.html">PRODUCTS</a>
+    <a href="About.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+    <a href="Login.html">LOGIN</a>
+
+  
+
+    <a href="#" id="cart-icon" style="margin-left: 10px;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1eHr-2uv18VSJsb0Ky0-FCMcn7kppwnJ4ew&s" style="width:30px; height:30px;">
+    </a>
+
+    <a href="profile.html" style="margin-left: 15px;">
+      <img src="https://www.nicepng.com/png/full/73-730285_it-benefits-per-users-icon-user-png-green.png"
+      style="width:30px; height:30px; border-radius:50%;">
+    </a>
+
+    </div>
+  </div>
+
+  <div class="profile-container">
+    <img src="https://img.icons8.com/ios-filled/100/000000/user-male-circle.png" alt="User Profile" id="profileImage">
+    <h2 id="profileName">Fathi</h2>
+    <p id="profileEmail">Email: fathi@example.com</p>
+    <p>Member since: January 2025</p>
+    <button onclick="window.location.href='index.html'">Home</button>
+  </div>
+  
+
+<!-- Footer -->
+<footer style=" background: linear-gradient(to right, #0b3b36, #405a14); color:#fff; text-align:center; padding:20px 0; font-family:Arial, sans-serif;">
+  <p style="margin:5px 0;">© 2025 FreshFormBazaar. All rights reserved.</p>
+  <p style="margin:5px 0;">
+    <a href="contact.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Contact</a> |
+    <a href="about.html" style="color:#fff; text-decoration:underline; margin:0 5px;">About</a> |
+    <a href="gallery.html" style="color:#fff; text-decoration:underline; margin:0 5px;">Gallery</a>
+  </p>
+</footer>
+<script>
+  document.getElementById("menu-toggle").onclick = function(){
+  document.getElementById("nav-links").classList.toggle("active");
+};
+
+  const name = localStorage.getItem('profileName');
+  const email = localStorage.getItem('profileEmail');
+
+  if (name && email) {
+    // Update profile info
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileEmail').textContent = "Email: " + email;
+
+    // Redirect to home page after showing profile for 2 seconds
+    setTimeout(() => {
+      window.location.href = "index.html"; // change to your home page filename
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
